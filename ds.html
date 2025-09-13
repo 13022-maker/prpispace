@@ -1,0 +1,772 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;資料結構選擇題Google表單生成器&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Microsoft YaHei', Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 1200px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 20px 40px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, #667eea, #764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.import-section {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f0f4ff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px dashed #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.import-section h3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.url-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.url-input:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.load-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, #667eea, #764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sample-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #38a169;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-group {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f7fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-group label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-group input, .control-group select {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: border-color 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-group input:focus, .control-group select:focus {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.question-pool {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f7fafc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.question-pool h3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.questions-grid {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.question-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.question-item:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 5px 15px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.question-item.selected {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f0f4ff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.question-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4a5568;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.options {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.option {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 5px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #edf2f7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.correct-answer {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #38a169;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.video-link {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.generate-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, #667eea, #764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 30px auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.generate-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.generate-btn:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #a0aec0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.output {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #1a202c;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #e2e8f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Courier New', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>white-space: pre-wrap;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 500px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.copy-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #38a169;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stats {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(45deg, #667eea, #764ba2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat-number {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stat-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.loading {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #667eea;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.error {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #fed7d7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #c53030;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 15px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.success {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #c6f6d5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #22543d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 15px 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.instructions {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #e6fffa;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 4px solid #38b2ac;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.instructions h4 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #285e61;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.instructions ol {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #2d3748;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1&gt;📊 資料結構選擇題生成器&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;從Google試算表讀取題目，自動生成表單格式&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="instructions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4&gt;📖 使用說明&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ol&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li&gt;&lt;strong&gt;取得試算表連結&lt;/strong&gt;：在Google Sheets中點擊「共用」→「取得連結」→設定為「知道連結的使用者」&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li&gt;&lt;strong&gt;修改連結格式&lt;/strong&gt;：將 &lt;code&gt;/edit#gid=...&lt;/code&gt; 改為 &lt;code&gt;/export?format=csv&amp;gid=...&lt;/code&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li&gt;&lt;strong&gt;貼上連結&lt;/strong&gt;：將修改後的連結貼到下方輸入框&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;li&gt;&lt;strong&gt;載入題目&lt;/strong&gt;：點擊「載入題目」按鈕&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/ol&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="import-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;📥 匯入試算表題目&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" class="url-input" id="spreadsheetUrl"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                   </span>placeholder="請輸入Google Sheets CSV導出連結 (例如: https://docs.google.com/spreadsheets/d/.../export?format=csv&amp;gid=...)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="load-btn" onclick="loadFromSpreadsheet()"&gt;📂 載入題目&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="sample-btn" onclick="loadSampleData()"&gt;🎯 載入範例資料&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="loading" id="loading"&gt;載入中...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="error" id="error"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="success" id="success"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="questionCount"&gt;選擇題數：&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="questionCount" min="1" max="50" value="5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="pointsPerQuestion"&gt;每題配分：&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="pointsPerQuestion" min="1" max="20" value="10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="control-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="selectionMode"&gt;選題模式：&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select id="selectionMode"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="manual"&gt;手動選擇&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="random"&gt;隨機選擇&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="all"&gt;全部題目&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stats"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-number" id="totalQuestions"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;總題數&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-number" id="selectedCount"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;已選擇&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-number" id="totalPoints"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;總配分&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="question-pool" id="questionPool" style="display: none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;📚 題庫 (點擊選擇題目)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="questions-grid" id="questionsGrid"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="generate-btn" id="generateBtn" onclick="generateForm()" disabled&gt;🚀 生成Google表單格式&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="output" style="display: none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="copy-btn" onclick="copyToClipboard()"&gt;📋 複製到剪貼簿&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="output" id="formOutput"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let questions = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let selectedQuestions = new Set();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showMessage(type, message) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const elements = ['loading', 'error', 'success'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>elements.forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById(id).style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (type !== 'none') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById(type).textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById(type).style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function loadFromSpreadsheet() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const url = document.getElementById('spreadsheetUrl').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!url) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage('error', '請輸入試算表連結');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 檢查是否為有效的CSV導出連結</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!url.includes('export?format=csv')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage('error', '請確保連結格式正確 (應包含 export?format=csv)');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('loading', '正在載入題目...');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const response = await fetch(url);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error(`HTTP error! status: ${response.status}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const csvText = await response.text();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>parseCSVData(csvText);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error('載入失敗:', error);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage('error', '載入失敗，請檢查連結是否正確或網路連線');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function parseCSVData(csvText) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const lines = csvText.split('\n').filter(line =&gt; line.trim());</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (lines.length &lt; 2) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error('資料格式不正確');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 跳過標題行</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dataLines = lines.slice(1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>questions = [];</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>dataLines.forEach((line, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 簡單的CSV解析 (處理逗號分隔)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const columns = parseCSVLine(line);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (columns.length &gt;= 6) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const question = {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>question: columns[0]?.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>columns[1]?.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>columns[2]?.trim(),<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>columns[3]?.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>columns[4]?.trim()</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>].filter(opt =&gt; opt &amp;&amp; opt.length &gt; 0),</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>answer: columns[5]?.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>video: columns[6]?.trim() || '未指定'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>};</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// 驗證題目完整性</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (question.question &amp;&amp; question.options.length &gt;= 2 &amp;&amp; question.answer) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>questions.push(question);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (questions.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error('未找到有效的題目資料');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage('success', `成功載入 ${questions.length} 題`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>displayQuestions();</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error('解析失敗:', error);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage('error', '資料解析失敗: ' + error.message);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function parseCSVLine(line) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const result = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let current = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let inQuotes = false;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; line.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const char = line[i];</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (char === '"') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>inQuotes = !inQuotes;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (char === ',' &amp;&amp; !inQuotes) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>result.push(current);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>current = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>current += char;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>result.push(current);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return result;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function loadSampleData() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 載入範例資料（基於您提供的截圖）</p>
+<p class="p1"><span class="Apple-converted-space">            </span>questions = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "在資料結構中，抽象資料型態（ADT）主要定義的是什麼？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"如何儲存資料的具體方法",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"資料與可執行的操作，不含實作細節",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"演算法的執行時間",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"記憶體的使用方式"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "資料與可執行的操作，不含實作細節",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "靜態 List 的特性是什麼？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"元素數量可動態增加",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"只能儲存整數",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"元素數量在建立前就固定",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"無法修改元素"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "元素數量在建立前就固定",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "陣列（Array）作為靜態 List 的實作，能提供下列哪種操作？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"只能新增元素",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"只能刪除元素",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"依索引讀取或修改元素",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"只能一次性寫入資料"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "依索引讀取或修改元素",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "動態 List 相較於靜態 List，多了哪些功能？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"只能建立後讀取",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"可插入、刪除元素，並可動態成長",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"透過每次操作整個陣列",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"以 NULL 標記"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "可插入、刪除元素，並可動態成長",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "在使用陣列實作動態 List 時，如何追蹤目前 List 的結尾？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"用一個指標或變數紀錄最後一個元素的索引",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"透過每次掃描整個陣列",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"以 NULL 標記",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"不用特別紀錄"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "用一個指標或變數紀錄最後一個元素的索引",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "在陣列中插入元素於中間位置時，時間複雜度為何？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "O(n)",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>question: "在陣列中，依索引存取元素的時間複雜度為何？",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>options: ["O(1)", "O(log n)", "O(n)", "O(n^2)"],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>answer: "O(1)",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>video: "Introduction to data structures"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('success', `載入範例資料 ${questions.length} 題`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>displayQuestions();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function displayQuestions() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const questionsGrid = document.getElementById('questionsGrid');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>questionsGrid.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>questions.forEach((q, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const questionDiv = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>questionDiv.className = 'question-item';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>questionDiv.onclick = () =&gt; toggleQuestion(index);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>questionDiv.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="question-text"&gt;${q.question}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="options"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${q.options.map(opt =&gt; `&lt;div class="option"&gt;${opt}&lt;/div&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="correct-answer"&gt;正確答案: ${q.answer}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="video-link"&gt;影片: ${q.video}&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>questionsGrid.appendChild(questionDiv);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('questionPool').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('generateBtn').disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('none', '');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleQuestion(index) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const questionItems = document.querySelectorAll('.question-item');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectionMode = document.getElementById('selectionMode').value;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selectionMode === 'manual') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (selectedQuestions.has(index)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectedQuestions.delete(index);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>questionItems[index].classList.remove('selected');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectedQuestions.add(index);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>questionItems[index].classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateStats() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('totalQuestions').textContent = questions.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('selectedCount').textContent = selectedQuestions.size;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pointsPerQuestion = parseInt(document.getElementById('pointsPerQuestion').value) || 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectionMode = document.getElementById('selectionMode').value;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let selectedCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selectionMode === 'manual') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedCount = selectedQuestions.size;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (selectionMode === 'random') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const questionCount = parseInt(document.getElementById('questionCount').value) || 5;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedCount = Math.min(questionCount, questions.length);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedCount = questions.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('totalPoints').textContent = selectedCount * pointsPerQuestion;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function generateForm() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (questions.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage('error', '請先載入題目資料');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectionMode = document.getElementById('selectionMode').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const questionCount = parseInt(document.getElementById('questionCount').value) || 5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pointsPerQuestion = parseInt(document.getElementById('pointsPerQuestion').value) || 10;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let selectedQs = [];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selectionMode === 'manual') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedQs = Array.from(selectedQuestions).map(i =&gt; questions[i]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (selectedQs.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showMessage('error', '請至少選擇一題！');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (selectionMode === 'random') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const shuffled = [...questions].sort(() =&gt; 0.5 - Math.random());</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedQs = shuffled.slice(0, Math.min(questionCount, questions.length));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (selectionMode === 'all') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedQs = questions;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>generateGoogleFormFormat(selectedQs, pointsPerQuestion);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function generateGoogleFormFormat(selectedQs, pointsPerQuestion) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let output = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 表單標題和說明</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `表單標題: 資料結構選擇題測驗\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `表單說明: 請仔細閱讀每個題目並選擇正確答案。每題${pointsPerQuestion}分，總計${selectedQs.length * pointsPerQuestion}分。\n\n`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 題目設定</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `=== Google表單設定步驟 ===\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `1. 開啟 Google Forms (forms.google.com)\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `2. 建立新表單\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `3. 設定表單標題和說明\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `4. 點擊右上角設定齒輪，勾選「測驗」選項\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `5. 依序加入以下題目：\n\n`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedQs.forEach((q, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `--- 第${index + 1}題 ---\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `題型: 選擇題 (單選)\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `配分: ${pointsPerQuestion}分\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `題目: ${q.question}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `選項:\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>q.options.forEach((opt, optIndex) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const isCorrect = opt === q.answer ? ' ✓ (正確答案)' : '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>output += `<span class="Apple-converted-space">  </span>${String.fromCharCode(65 + optIndex)}. ${opt}${isCorrect}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `影片參考: ${q.video}\n\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 答案鍵</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `=== 標準答案 ===\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedQs.forEach((q, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const correctIndex = q.options.findIndex(opt =&gt; opt === q.answer);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const correctLetter = String.fromCharCode(65 + correctIndex);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>output += `第${index + 1}題: ${correctLetter}. ${q.answer}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `\n=== 匯入Google表單說明 ===\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `1. 在Google表單中逐題建立選擇題\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `2. 為每題設定正確答案和配分\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `3. 在「回應」分頁可查看成績統計\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>output += `4. 可設定自動計分和回饋\n`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('formOutput').textContent = output;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('output').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('output').scrollIntoView({behavior: 'smooth'});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function copyToClipboard() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const output = document.getElementById('formOutput').textContent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>navigator.clipboard.writeText(output).then(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btn = document.querySelector('.copy-btn');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const originalText = btn.textContent;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.textContent = '✅ 已複製!';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.style.background = '#38a169';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.textContent = originalText;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.style.background = '#38a169';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 2000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 監聽變化</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('pointsPerQuestion').addEventListener('input', updateStats);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('questionCount').addEventListener('input', updateStats);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('selectionMode').addEventListener('change', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isManual = this.value === 'manual';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('questionCount').disabled = isManual;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isManual) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedQuestions.clear();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('.question-item').forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>item.classList.remove('selected');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 初始化</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
